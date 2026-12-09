@@ -5,6 +5,10 @@ A [Claude Code](https://claude.com/claude-code) skill that audits a website or U
 It covers:
 
 - **21 visual patterns**, such as eyebrow labels above every heading, decorative 01/02/03 numbering, coloured edge stripes, glassmorphism, purple gradients, glows, placeholder avatars and proof nobody can check. Each one comes with its fix.
+- **20 signs of AI slop**, a quick checklist to run alongside the 21 patterns.
+- **20 practical design rules** for type, colour, spacing, buttons and forms.
+- **6 UI principles** for loading, undo, emphasis and endings.
+- **9 UI/UX tips** on motion, target size, choice and response time.
 - **Default palettes** that AI output keeps landing on, and how to derive colour from the client's own world instead.
 - **Copy tells**: words like "seamless" and "elevate", the "not just X, it's Y" construction, numbers spelled out as words, and vague buttons.
 - **A workflow** (audit → decide → fix → verify → report), a grep sweep to find leftovers, and a pre-handover checklist.
@@ -33,7 +37,7 @@ You can also just ask, for example "remove the AI slop from this page" or "this 
 
 ## Credit
 
-The 21 patterns are based on Paralect's article [Signs of AI slop in design](https://www.paralect.com/blog/signs-of-ai-slop-in-design), summarised in my own words. The extra checks come from applying it to real client projects.
+The 21 patterns are based on Paralect's article [Signs of AI slop in design](https://www.paralect.com/blog/signs-of-ai-slop-in-design), summarised in my own words. The 20 design rules come from a reel by charles.unemployed on Instagram. The extra checks come from applying it to real client projects.
 
 ## License
 

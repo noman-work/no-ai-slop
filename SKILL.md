@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: Audit and remove "AI slop" from web designs, landing pages, websites and UI (HTML/CSS/JS, WordPress/Kadence, React, any stack). Use when the user says "remove AI slop", "deslop", "make it not look AI-generated", "looks like a template", or asks to review or clean up a design, and before handing over any newly built page. Covers 21 visual patterns plus copy, palette and layout defaults, with a find-and-fix workflow.
+description: Audit and remove "AI slop" from web designs, landing pages, websites and UI (HTML/CSS/JS, WordPress/Kadence, React, any stack). Use when the user says "remove AI slop", "deslop", "make it not look AI-generated", "looks like a template", or asks to review or clean up a design, and before handing over any newly built page. Covers 21 visual patterns, 20 practical design rules, plus copy, palette and layout defaults, with a find-and-fix workflow.
 ---
 
 # No AI Slop
@@ -18,7 +18,7 @@ Source of the 21 patterns: Paralect, "Signs of AI slop in design" (https://www.p
 ## Workflow
 
 1. **Read every page** that's in scope (HTML, CSS, JS, templates) and screenshot it at desktop and phone widths if a browser is available.
-2. **Audit**: go through the 21 checks below, plus the palette, copy and structure checks. List each hit with file and line.
+2. **Audit**: go through the 21 checks, 20 slop signs, 20 design rules, 6 UI principles and 9 motion and behaviour tips below, plus the palette, copy and structure checks. List each hit with file and line.
 3. **Decide per hit**: remove it, replace it with real material, or keep it with a stated reason (it carries real information, or the brief asks for it).
 4. **Fix**: when there are many hits, rewrite a section rather than patching it; scattered edits leave orphaned CSS.
 5. **Verify**: run the grep sweep below, re-screenshot, check there's no horizontal overflow at 375px and 768px, test the forms and links, and check the console.
@@ -49,6 +49,88 @@ Source of the 21 patterns: Paralect, "Signs of AI slop in design" (https://www.p
 | 19 | Proof nobody can check: round-number stats, generic logos, "Sarah K." testimonials | Use real names, roles and photos with a link to the source. No proof yet: drop the section. |
 | 20 | Purple-to-blue gradients, gradient text | Choose colours that fit the product. Use solid colour for text. |
 | 21 | Glows, neon edges and faint grid backgrounds on dark pages | Remove them. Keep one accent only where attention is needed. |
+
+## 20 signs a design is AI slop
+
+None of these is bad on its own; look for several together. Source: a reel by charles.unemployed on Instagram. "See" points to the fix elsewhere in this skill.
+
+1. Arrows on every button (see extra checks)
+2. Little dots between words
+3. Overused eyebrows (see pattern 4)
+4. Cream backgrounds (see default palettes)
+5. One italic word in the headline (see pattern 3)
+6. Sparkle icons
+7. Everything in a card (see pattern 2)
+8. The word "quiet" in page copy
+9. Numbered sections (see decorative numbering)
+10. Pulsing green dots (see pattern 17)
+11. Blurry glows behind the hero (see patterns 14 and 21)
+12. Instrument Serif
+13. Coloured left borders (see pattern 1)
+14. 3 icon cards in a row
+15. Pills above the headline (see pattern 5)
+16. The word "real" in page copy
+17. Made-up stats (see pattern 19)
+18. 2-word sentences
+19. Sections fading in on scroll (see pattern 18)
+20. Dithering
+
+## 20 practical design rules
+
+Apply these while building and check them in the audit. The brief and brand still win. Source: "20 Practical Design Tips", a reel by charles.unemployed on Instagram.
+
+**Type**
+- Left-align long text.
+- Keep body text at regular weight.
+- Use a tight line height on headlines.
+- Use sentence case.
+- Align neighbouring text on the baseline.
+- Right-align numbers.
+
+**Colour and depth**
+- Tint greys blue.
+- Tint text that sits on a coloured background.
+- Use one hue per colour.
+- Mute colours in dark mode.
+- When something needs a shadow, layer it (see pattern 15: most elements need none).
+
+**Spacing**
+- Give more padding on the sides than top and bottom.
+- Leave more space above a heading than below it.
+- Set the gap to the height of the small text.
+
+**Buttons, forms and states**
+- Let the text fill about half the button.
+- Keep Delete far from Save.
+- Make buttons say what they do.
+- Use labels, not placeholders, on fields.
+- Add a call to action to empty states.
+- Make landing page calls to action bigger (for example `.cta { font-size: 20px; }`).
+
+## 6 UI principles
+
+Names from a reel by bendoescareer on Instagram. The notes are added here, except the point of number 6, which is from the reel.
+
+1. **Layout stability:** reserve space for images, embeds and late-loading content (`width`/`height` or `aspect-ratio`) so nothing jumps.
+2. **Skeleton screens:** while content loads, show a shape that matches the final layout. This is a loading state, so it is not a shipped placeholder (pattern 10).
+3. **Undo buttons:** for reversible actions, let the user undo instead of asking "are you sure?". Keep confirmation for actions that can't be undone.
+4. **Von Restorff effect:** the item that differs gets remembered. Make the one main action stand out and keep the rest quiet.
+5. **Labor illusion:** during a longer wait, show the steps being done. Show only steps that happen and add no fake delay.
+6. **Peak-end rule:** people remember the high point and the end. Don't finish a task on a plain screen; make the last moment satisfying.
+
+## 9 UI/UX motion and behaviour tips
+
+Names from a reel by li.on.ai on Instagram (10 tips; the 10th is not shown). The notes are added here. Motion follows pattern 18: short, meaningful, respects reduced motion.
+
+1. **Pulse to confirm:** 1 brief pulse after an action succeeds. Never a looping pulse (pattern 17).
+2. **Expand the same element:** grow the clicked item into its detail view so the user sees where it came from.
+3. **Crossfade icons with blur:** when an icon changes state (copy to check), fade between the 2 with a slight blur.
+4. **Rubber band past the edge:** dragging past a limit resists, then springs back.
+5. **Reveal with masks:** uncover content with a clip or mask where a reveal means something. Not on every section on scroll.
+6. **Stage the focus:** quiet or dim the surroundings so attention lands on 1 thing.
+7. **Fitts's law:** make frequent targets big and close to where the pointer or thumb already is.
+8. **Hick's law:** more choices take longer to decide. Show fewer, or group them.
+9. **Doherty threshold:** respond to input within 400ms, with a loading state if the result takes longer.
 
 ## Extra checks (common in AI output beyond the 21)
 
@@ -105,5 +187,6 @@ Each hit is a question, not an automatic deletion. A gradient used as a function
 - [ ] No placeholders visible on the page; missing material is noted in comments or README
 - [ ] Proof is real and checkable, or left out
 - [ ] Copy is plain, specific, uses digits, and the buttons say what happens
+- [ ] The 20 practical design rules are applied, or the exception is stated
 - [ ] Contrast, focus states, reduced motion and mobile layout checked
 - [ ] Screenshots reviewed at desktop and phone widths after the changes
